@@ -18,14 +18,14 @@
   var COURSE_CODE = 'BLACKFRIDAY';
 
   var barHTML = onSale
-    ? '🖤 <strong>Black Friday, until Monday 30 Nov:</strong> 20% off every PDF ' +
+    ? '<strong>Black Friday, until Monday 30 Nov:</strong> 20% off every PDF ' +
       '<a href="/shop.html#christmas">Shop &rarr;</a> <span class="xg-sep">·</span> ' +
       '<strong>€20 off the full course</strong> with code <span class="xg-code">' + COURSE_CODE + '</span> ' +
       '<a href="/index.html#pricing">Enrol &rarr;</a>' +
       (printed ? '<br class="xg-br"><span class="xg-pill">Last day to order printed books for Christmas</span>' : '')
     : printed
-    ? '🎄 <strong>The perfect Christmas gift for a Leaving Cert student:</strong> printed French notes &amp; workbooks. <span class="xg-pill">Order by Fri 27 Nov</span> <a href="/shop.html#christmas">Shop gifts &rarr;</a>'
-    : '🎁 <strong>Last-minute Christmas gift?</strong> Our Leaving Cert French notes &amp; workbooks are instant PDF downloads. <a href="/shop.html#christmas">Shop gifts &rarr;</a>';
+    ? '<strong>The perfect Christmas gift for a Leaving Cert student:</strong> printed French notes &amp; workbooks. <span class="xg-pill">Order by Fri 27 Nov</span> <a href="/shop.html#christmas">Shop gifts &rarr;</a>'
+    : '<strong>Last-minute Christmas gift?</strong> Our Leaving Cert French notes &amp; workbooks are instant PDF downloads. <a href="/shop.html#christmas">Shop gifts &rarr;</a>';
 
   var css = '' +
     '.xg-bar{background:linear-gradient(90deg,#14532d,#1f3a5f);color:#fff;text-align:center;padding:11px 16px;font:600 .92rem/1.45 "DM Sans",Arial,sans-serif}' +
@@ -95,14 +95,14 @@
     sec.className = 'xg-shop';
     sec.id = 'christmas';
     sec.innerHTML = '<div class="xg-card">' +
-      '<div class="xg-eyebrow">' + (onSale && !printed ? '🖤 Black Friday · 20% off PDFs' : printed ? '🎄 Christmas gifts' : '🎁 Last-minute gifts') + '</div>' +
+      '<div class="xg-eyebrow">' + (onSale && !printed ? 'Black Friday · 20% off PDFs' : printed ? 'Christmas gifts' : 'Last-minute gifts') + '</div>' +
       '<h2>' + (printed ? 'A Christmas gift that helps with the Leaving Cert' : 'Instant gifts for a Leaving Cert student') + '</h2>' +
       '<p>' + (printed
         ? 'Our printed Higher Level French notes and workbooks make a brilliant present for a 5th or 6th year student. Written by Nicola Rowan, a French teacher and SEC examiner.'
         : 'Too late for post? Our PDF notes and workbooks download straight away, so you can print them at home or send them on by email in time for Christmas.') + '</p>' +
       '<div class="xg-grid">' + cards + '</div>' +
       '<p class="xg-note">' + (printed
-        ? '🇮🇪 Printed books are posted within Ireland. Printing and delivery take about 3 weeks, so <strong>please order by Friday 27 November</strong> to have them before Christmas.'
+        ? 'Printed books are posted within Ireland. Printing and delivery take about 3 weeks, so <strong>please order by Friday 27 November</strong> to have them before Christmas.'
         : 'Printed books can still be ordered, but they won’t arrive before Christmas.') + '</p>' +
       '</div>';
     anchor.parentNode.insertBefore(sec, anchor);
@@ -156,7 +156,7 @@
   // During the sale, show the €168 course price and the coupon code wherever €188 appears.
   function applyCourseOffer() {
     if (/legal/.test(location.pathname)) return; // keep the terms page at the list price
-    var note = '<span class="xg-codenote">🖤 €20 off until Mon 30 Nov: use code <b>' + COURSE_CODE + '</b> at checkout</span>';
+    var note = '<span class="xg-codenote">€20 off until Mon 30 Nov: use code <b>' + COURSE_CODE + '</b> at checkout</span>';
     var priceBoxes = document.querySelectorAll('.plan-price, .fxc-amount, #heroPrice .hp-main, .price, .cta-note');
     var done = [];
     Array.prototype.forEach.call(priceBoxes, function (el) {
