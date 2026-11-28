@@ -3,6 +3,17 @@
 <head>
   <meta name="p:domain_verify" content="6285b07e8d37a6e847c81bc540a7a1ac"/>
 <meta charset="utf-8"/>
+<!-- Opener: cover the page from the first paint so the homepage doesn't flash before the intro -->
+<style>html.opener-pending{background:#0b1224!important}html.opener-pending body{visibility:hidden!important}</style>
+<script>(function(){try{var d=document.documentElement,l=location,p=l.pathname;
+if((p!=="/"&&p!=="/index.html")||l.hash||/[?&]noopener/.test(l.search))return;
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+if(/(google|bing|duckduckgo|yahoo|ecosia|baidu|yandex)\./i.test(document.referrer||""))return;
+if(/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent||""))return;
+var c=navigator.connection;if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||"")))return;
+try{if(sessionStorage.getItem("feOpenerSeen"))return;}catch(e){return;}
+d.classList.add("opener-pending");setTimeout(function(){d.classList.remove("opener-pending")},4000);}catch(e){}})();</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Higher Level Leaving Cert French Course &amp; Revision Online | FrenchExam.ie</title>
 <meta name="description" content="A complete 36-week Higher Level Leaving Cert French course with weekly 30–45 minute lessons covering oral, aural, grammar and written exam preparation — created by a qualified French teacher with nearly 20 years' Higher Level experience and work as an SEC oral examiner and corrector.">

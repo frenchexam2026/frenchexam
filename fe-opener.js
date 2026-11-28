@@ -6,6 +6,7 @@
    Include on index.html only: <script src="/fe-opener.js" defer></script> */
 (function () {
   "use strict";
+  function reveal() { document.documentElement.classList.remove("opener-pending"); }
   var KEY = "feOpenerSeen";
   /* Once per visit: plays again on the next visit, but not every time someone clicks back to the homepage */
   var ls = {
@@ -15,16 +16,16 @@
 
   try {
     var p = location.pathname;
-    if (p !== "/" && p !== "/index.html") return;
-    if (location.hash) return;
-    if (/[?&]noopener/.test(location.search)) return;
-    if (ls.get(KEY)) return;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (/(google|bing|duckduckgo|yahoo|ecosia|baidu|yandex)\./i.test(document.referrer || "")) return;
-    if (/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent || "")) return;
+    if (p !== "/" && p !== "/index.html") { reveal(); return; }
+    if (location.hash) { reveal(); return; }
+    if (/[?&]noopener/.test(location.search)) { reveal(); return; }
+    if (ls.get(KEY)) { reveal(); return; }
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { reveal(); return; }
+    if (/(google|bing|duckduckgo|yahoo|ecosia|baidu|yandex)\./i.test(document.referrer || "")) { reveal(); return; }
+    if (/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent || "")) { reveal(); return; }
     var c = navigator.connection;
-    if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ""))) return;
-  } catch (e) { return; }
+    if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ""))) { reveal(); return; }
+  } catch (e) { reveal(); return; }
 
   var small = Math.min(window.innerWidth, window.innerHeight * 1.78) < 900;
   var SRC_CLOSED = small ? "/opener-book-closed-sm.webp" : "/opener-book-closed.webp";
@@ -34,7 +35,7 @@
                "cependant", "j’ai hâte de", "si j’étais", "en revanche", "pourvu que"];
 
   var css = "" +
-    ".feo{position:fixed;inset:0;z-index:20000;background:#0b1224;overflow:hidden;cursor:pointer;opacity:0;transition:opacity .45s ease}" +
+    ".feo{position:fixed;inset:0;z-index:20000;visibility:visible;background:#0b1224;overflow:hidden;cursor:pointer;opacity:1;transition:opacity .45s ease}" +
     ".feo.feo-in{opacity:1}.feo.feo-out{opacity:0;transition:opacity .8s ease}" +
     ".feo-frame{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);aspect-ratio:16/9;translate:-50% -50%;transition:transform 2.4s cubic-bezier(.4,0,.3,1),opacity .6s ease}" +
     "@media (max-aspect-ratio:1/1){.feo-frame{width:165vw}}" +
@@ -182,6 +183,7 @@
     prevOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
     document.body.appendChild(overlay);
+    reveal();
   }
 
   function floatWords() {
@@ -224,12 +226,12 @@
 
   /* Preload both images; give up quietly if they're slow so nobody waits */
   var ready = 0, gaveUp = false;
-  var giveUp = setTimeout(function () { gaveUp = true; }, 2500);
+  var giveUp = setTimeout(function () { gaveUp = true; reveal(); }, 2500);
   function loaded() { ready++; if (ready === 3 && !gaveUp) { clearTimeout(giveUp); play(); } }
   [SRC_CLOSED, SRC_OPEN, SRC_MN].forEach(function (src) {
     var im = new Image();
     im.onload = loaded;
-    im.onerror = function () { gaveUp = true; };
+    im.onerror = function () { gaveUp = true; reveal(); };
     im.src = src;
   });
 })();
