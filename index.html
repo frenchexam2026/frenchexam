@@ -281,6 +281,7 @@ d.classList.add("opener-pending");setTimeout(function(){d.classList.remove("open
   .promo-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;max-width:1180px;margin:0 auto;}
   .promo-grid .notes-promo{grid-template-columns:auto 1fr;padding:28px 26px;text-align:left;}
   .promo-grid .notes-promo img{width:64px;height:64px;}
+  @media(max-width:640px){.promo-grid .notes-promo>*{min-width:0;}.notes-promo .btn{white-space:normal;text-align:center;}}
   .promo-grid .notes-promo h3{font-size:1.1rem;margin-bottom:6px;}
   .promo-grid .notes-promo p{font-size:0.92rem;}
   .promo-grid .notes-promo .btn{margin-top:14px;width:100%;}
@@ -326,6 +327,9 @@ d.classList.add("opener-pending");setTimeout(function(){d.classList.remove("open
   .urgency-bar .ub-more{font-style:normal;font-weight:500;opacity:.9;}
   @media(max-width:700px){.urgency-bar .ub-more{display:none;}}
   .about-card{padding:34px;height:100%;}
+  html,body{max-width:100%;overflow-x:hidden;}
+  @supports (overflow:clip){html,body{overflow-x:clip;}}
+  @media(max-width:640px){.about-row{flex-direction:column!important;align-items:center!important;text-align:left;}.about-row>img{width:150px!important;}.about-row>div{width:100%;}}
   .about-card h3{color:var(--navy);margin-bottom:14px;font-size:1.45rem;font-family:'Playfair Display',serif;}
   .about-card p{color:var(--muted);font-size:1rem;}
   .about-card p + p{margin-top:12px;}
@@ -707,7 +711,7 @@ d.classList.add("opener-pending");setTimeout(function(){d.classList.remove("open
   <section id="about" class="section">
     <div class="container">
       <div class="about-card card" style="border-left:4px solid var(--rouge);max-width:900px;margin:0 auto;">
-          <div style="display:flex;gap:22px;align-items:flex-start;">
+          <div class="about-row" style="display:flex;gap:22px;align-items:flex-start;">
             <img src="madame-nicola.png" alt="Madame Nicola" style="width:150px;border-radius:16px;background:#f5e6d3;padding:6px;flex-shrink:0;box-shadow:0 4px 12px rgba(31,58,95,0.12);">
             <div>
               <h3>About Nicola</h3>
@@ -927,7 +931,7 @@ d.classList.add("opener-pending");setTimeout(function(){d.classList.remove("open
 <div style="margin-top:8px;">
 <a href="mailto:bonjour@frenchexam.ie" style="color:var(--muted);font-size:0.9rem;">bonjour@frenchexam.ie</a>
 </div>
-<div style="margin-top:12px;display:flex;justify-content:center;gap:20px;">
+<div style="margin-top:12px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 20px;">
   <a href="https://www.tiktok.com/@frenchexam.ie" target="_blank" style="color:var(--muted);font-size:0.9rem;font-weight:600;">TikTok</a>
   <a href="https://www.instagram.com/frenchexam.ie" target="_blank" style="color:var(--muted);font-size:0.9rem;font-weight:600;">Instagram</a>
   <a href="https://www.facebook.com/frenchexam.ie" target="_blank" style="color:var(--muted);font-size:0.9rem;font-weight:600;">Facebook</a>
