@@ -29,6 +29,7 @@
   var small = Math.min(window.innerWidth, window.innerHeight * 1.78) < 900;
   var SRC_CLOSED = small ? "/opener-book-closed-sm.webp" : "/opener-book-closed.webp";
   var SRC_OPEN = small ? "/opener-book-open-sm.webp" : "/opener-book-open.webp";
+  var SRC_MN = "/madame-nicola.png";
   var WORDS = ["bien que", "j’aurais voulu", "le subjonctif", "malgré", "il faut que",
                "cependant", "j’ai hâte de", "si j’étais", "en revanche", "pourvu que"];
 
@@ -64,12 +65,27 @@
     ".feo-cut.feo-gone{max-width:0;opacity:0}" +
     ".feo-kick{margin-top:18px;font:600 13px/1.4 'DM Sans',system-ui,sans-serif;letter-spacing:.32em;color:#f2d27a;opacity:0;transition:opacity .7s ease}" +
     ".feo-kick.feo-on{opacity:1}" +
+    ".feo-open.feo-dive{opacity:0;transform:scale(2.2);transition:transform 1.3s cubic-bezier(.55,0,.4,1),opacity .9s ease .3s}" +
+    ".feo-title.feo-hide{opacity:0;transition:opacity .5s ease}" +
+    ".feo-mn{position:absolute;left:50%;top:46%;width:min(62vh,78vw);aspect-ratio:1;translate:-50% -50%;opacity:0;transform:scale(1.9);transform-origin:50% 30%;" +
+      "transition:opacity .8s ease,transform 1.6s cubic-bezier(.3,0,.2,1)}" +
+    ".feo-mn img{width:100%;height:100%;display:block}" +
+    ".feo-mn.feo-on{opacity:1}.feo-mn.feo-back{transform:scale(1)}" +
+    ".feo-hello{position:absolute;left:0;right:0;top:calc(46% + min(31vh,39vw) + 18px);text-align:center;font:italic 700 clamp(22px,3vw,34px)/1.2 'Playfair Display',Georgia,serif;color:#f2d27a;" +
+      "opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease;pointer-events:none;padding:0 20px}" +
+    ".feo-hello.feo-on{opacity:1;transform:none}" +
+    ".feo.feo-land{background:transparent;transition:background-color .9s ease}" +
+    ".feo.feo-land .feo-frame,.feo.feo-land .feo-bloom,.feo.feo-land .feo-veil,.feo.feo-land .feo-title,.feo.feo-land .feo-hello,.feo.feo-land .feo-skip{opacity:0!important;transition:opacity .6s ease}" +
+    ".feo-fly{position:fixed;z-index:3;overflow:hidden;pointer-events:none;box-sizing:border-box;border-radius:50%;" +
+      "transition:left 1.15s cubic-bezier(.6,0,.2,1),top 1.15s cubic-bezier(.6,0,.2,1),width 1.15s cubic-bezier(.6,0,.2,1),height 1.15s cubic-bezier(.6,0,.2,1)," +
+      "border-radius 1.15s ease,padding 1.15s ease,background-color .8s ease,opacity .5s ease}" +
+    ".feo-fly img{width:100%;height:100%;object-fit:contain;display:block}" +
     ".feo-skip{position:absolute;top:18px;right:18px;z-index:2;min-height:44px;padding:0 18px;background:rgba(11,18,36,.55);border:1px solid rgba(253,248,239,.55);" +
       "border-radius:999px;color:#fdf8ef;font:600 14px 'DM Sans',system-ui,sans-serif;cursor:pointer}" +
     ".feo-skip:focus-visible{outline:2px solid #f2d27a;outline-offset:2px}";
 
   var timers = [], done = false, prevOverflow = "";
-  var overlay, closedF, openF, edge, bloom, veil, line, kick, cutNe, cutPas;
+  var overlay, closedF, openF, edge, bloom, veil, line, kick, cutNe, cutPas, mn, hello, titleEl;
 
   function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
   function on(el) { el.classList.add("feo-on"); }
@@ -84,6 +100,37 @@
     document.documentElement.style.overflow = prevOverflow;
     document.removeEventListener("keydown", onKey);
     setTimeout(function () { if (overlay.parentNode) overlay.parentNode.removeChild(overlay); }, 850);
+  }
+  /* Fly Madame Nicola onto her picture in the homepage hero, so the opener melts into the site */
+  function land() {
+    if (done) return;
+    timers.forEach(clearTimeout); timers = [];
+    var from = mn.querySelector("img").getBoundingClientRect();
+    var target = document.querySelector('.hero img[src*="madame-nicola"]') || document.querySelector('img[src*="madame-nicola"]');
+    var to = target ? target.getBoundingClientRect() : null;
+    var visible = to && to.width > 60 && to.top < window.innerHeight - 140 && to.bottom > 140;
+    var fly = document.createElement("div");
+    fly.className = "feo-fly";
+    fly.style.cssText = "left:" + from.left + "px;top:" + from.top + "px;width:" + from.width + "px;height:" + from.height + "px";
+    fly.innerHTML = '<img alt="" src="' + SRC_MN + '">';
+    overlay.appendChild(fly);
+    mn.style.visibility = "hidden";
+    overlay.classList.add("feo-land");
+    document.documentElement.style.overflow = prevOverflow;
+    void fly.offsetWidth;
+    if (visible) {
+      var cs = getComputedStyle(target);
+      fly.style.left = to.left + "px"; fly.style.top = to.top + "px";
+      fly.style.width = to.width + "px"; fly.style.height = to.height + "px";
+      fly.style.borderRadius = cs.borderTopLeftRadius || "24px";
+      fly.style.padding = cs.paddingTop || "0px";
+      fly.style.backgroundColor = cs.backgroundColor;
+      setTimeout(function () { fly.style.opacity = "0"; }, 1150);
+    } else {
+      fly.style.transform = "scale(.6)"; fly.style.transition += ",transform .9s ease";
+      fly.style.opacity = "0";
+    }
+    setTimeout(function () { finish(false); }, visible ? 1500 : 900);
   }
   function onKey(e) { if (e.key === "Escape" || e.key === "Enter" || e.key === " ") { e.preventDefault(); finish(true); } }
 
@@ -109,7 +156,7 @@
     bloom = document.createElement("div"); bloom.className = "feo-bloom";
     veil = document.createElement("div"); veil.className = "feo-veil";
 
-    var title = document.createElement("div");
+    var title = titleEl = document.createElement("div");
     title.className = "feo-title";
     title.innerHTML = '<div class="feo-line" lang="fr">Je <span class="feo-cut">ne </span>peux<span class="feo-cut"> pas</span>.</div>' +
                       '<div class="feo-kick">FRENCHEXAM.IE</div>';
@@ -118,12 +165,17 @@
     var cuts = title.querySelectorAll(".feo-cut");
     cutNe = cuts[0]; cutPas = cuts[1];
 
+    mn = document.createElement("div"); mn.className = "feo-mn";
+    mn.innerHTML = '<img alt="" src="' + SRC_MN + '">';
+    hello = document.createElement("div"); hello.className = "feo-hello"; hello.setAttribute("lang", "fr");
+    hello.textContent = "Bonjour ! Je suis Madame Nicola.";
+
     var skip = document.createElement("button");
     skip.type = "button"; skip.className = "feo-skip"; skip.textContent = "Skip";
     skip.addEventListener("click", function (e) { e.stopPropagation(); finish(true); });
 
     overlay.appendChild(closedF); overlay.appendChild(openF); overlay.appendChild(bloom);
-    overlay.appendChild(veil); overlay.appendChild(title); overlay.appendChild(skip);
+    overlay.appendChild(veil); overlay.appendChild(title); overlay.appendChild(mn); overlay.appendChild(hello); overlay.appendChild(skip);
     overlay.addEventListener("click", function () { finish(true); });
     document.addEventListener("keydown", onKey);
 
@@ -162,15 +214,19 @@
     at(2800, function () { on(veil); on(line); });
     at(3800, function () { cutNe.classList.add("feo-gone"); cutPas.classList.add("feo-gone"); });
     at(4400, function () { line.classList.add("feo-gold"); on(kick); });
-    at(5700, function () { veil.classList.remove("feo-on"); openF.classList.add("feo-push"); });
-    at(6100, function () { finish(false); });
+    /* dive into the book and land close-up on Madame Nicola, then pull back to her portrait */
+    at(5400, function () { titleEl.classList.add("feo-hide"); openF.classList.add("feo-dive"); });
+    at(5650, function () { on(mn); });
+    at(6150, function () { mn.classList.add("feo-back"); });
+    at(6700, function () { on(hello); });
+    at(8000, land);
   }
 
   /* Preload both images; give up quietly if they're slow so nobody waits */
   var ready = 0, gaveUp = false;
   var giveUp = setTimeout(function () { gaveUp = true; }, 2500);
-  function loaded() { ready++; if (ready === 2 && !gaveUp) { clearTimeout(giveUp); play(); } }
-  [SRC_CLOSED, SRC_OPEN].forEach(function (src) {
+  function loaded() { ready++; if (ready === 3 && !gaveUp) { clearTimeout(giveUp); play(); } }
+  [SRC_CLOSED, SRC_OPEN, SRC_MN].forEach(function (src) {
     var im = new Image();
     im.onload = loaded;
     im.onerror = function () { gaveUp = true; };
