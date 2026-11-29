@@ -160,7 +160,7 @@
     var priceBoxes = document.querySelectorAll('.plan-price, .fxc-amount, #heroPrice .hp-main, .price, .cta-note');
     var done = [];
     Array.prototype.forEach.call(priceBoxes, function (el) {
-      if (done.indexOf(el) > -1 || el.closest('.xg-shop')) return;
+      if (done.indexOf(el) > -1 || el.closest('.xg-shop, #gift-vouchers, .no-sale')) return; // gift vouchers are sold on Payhip at full price
       if (!/€188(?!\d)/.test(el.textContent)) return;
       done.push(el);
       salePrice(el, '€188', '€168');
