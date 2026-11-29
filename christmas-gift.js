@@ -25,7 +25,7 @@
       (printed ? '<br class="xg-br"><span class="xg-pill">Last day to order printed books for Christmas</span>' : '')
     : printed
     ? '<strong>The perfect Christmas gift for a Leaving Cert student:</strong> printed French notes &amp; workbooks. <span class="xg-pill">Order by Fri 27 Nov</span> <a href="/shop.html#christmas">Shop gifts &rarr;</a>'
-    : '<strong>Last-minute Christmas gift?</strong> Our Leaving Cert French notes &amp; workbooks are instant PDF downloads. <a href="/shop.html#christmas">Shop gifts &rarr;</a>';
+    : '<strong>Last-minute Christmas gift?</strong> Give a FrenchExam.ie gift voucher for the course or a mock oral, emailed instantly. <a href="/leaving-cert-french-gift-voucher.html">Gift vouchers &rarr;</a> <span class="xg-sep">·</span> <a href="/shop.html#christmas">PDF notes &rarr;</a>';
 
   var css = '' +
     '.xg-bar{background:linear-gradient(90deg,#14532d,#1f3a5f);color:#fff;text-align:center;padding:11px 16px;font:600 .92rem/1.45 "DM Sans",Arial,sans-serif}' +
