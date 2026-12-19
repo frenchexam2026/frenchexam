@@ -1,0 +1,24 @@
+/* FrenchExam.ie: navy and gold header and lighter headings, to match the homepage.
+   Loaded last on every page except the homepage, so it sits on top of each page's own styles. */
+:root{--lux-ink:#0b1224;--lux-cream:#fdf8ef;--lux-gold:#c9a45c;--lux-gold2:#e2c88f}
+
+/* headings: lighter and finer, like the homepage */
+h1,h2,h3{font-weight:600!important;letter-spacing:-.01em;font-variant-numeric:lining-nums}
+
+/* header: dark navy with a gold hairline */
+body > header, header.fx-head, .fx-head{background:var(--lux-ink)!important;border-bottom:1px solid rgba(201,164,92,.22)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+header .logo, .fx-head .logo{color:var(--lux-cream)!important;font-weight:600!important;letter-spacing:.02em}
+header nav a, header .links a, header .navlinks a, header .nav-links a, header .fx-head-links a, header summary{color:rgba(253,248,239,.8)!important}
+header nav a:hover, header summary:hover, header nav a.active, header nav a[aria-current="page"]{color:var(--lux-gold2)!important}
+header .menu-btn{color:var(--lux-cream)!important}
+
+/* the header button: gold outline, filled on hover */
+header a.btn, header a.enrol, header a.nav-buy, header a.navcta, header a.fx-head-btn, header a.btn-nav{background:transparent!important;border:1px solid var(--lux-gold)!important;color:var(--lux-gold2)!important;box-shadow:none!important}
+header a.btn:hover, header a.enrol:hover, header a.nav-buy:hover, header a.navcta:hover, header a.fx-head-btn:hover, header a.btn-nav:hover{background:var(--lux-gold)!important;color:var(--lux-ink)!important}
+
+/* phone menus that drop down from the header */
+header .links{background:transparent}
+@media(max-width:850px){header .links.open, header .links{background:var(--lux-ink)!important;border-bottom-color:rgba(201,164,92,.22)!important}}
+/* white dropdown menus keep dark text */
+header .guide-menu a{color:#26303d!important}
+header .guide-menu a:hover{color:#0b1224!important}
