@@ -146,7 +146,7 @@ d.classList.add("opener-pending");setTimeout(function(){d.classList.remove("open
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#f7f4ee;--white:#ffffff;--text:#1f2937;--muted:#5d6675;
@@ -593,13 +593,115 @@ d.classList.add("opener-pending");setTimeout(function(){d.classList.remove("open
 
 <!-- Analytics and MailerLite are loaded only after the visitor chooses the relevant optional cookies. -->
 
+
+<style id="lux">
+:root{--ink:#0b1224;--ink2:#13213f;--cream:#fdf8ef;--gold:#c9a45c;--gold2:#e2c88f;--text:#26303d;--muted:#4f5a68;--bg:#faf6ef;--border:rgba(11,18,36,.09);--shadow:0 10px 30px rgba(11,18,36,.06);--radius:14px}
+body{font-size:17px;line-height:1.72;color:var(--text);background:var(--bg)}
+h1,h2,h3{font-weight:600;letter-spacing:-.01em}
+h1,h2,h3,.plan-price,.lux-big,.grind-box .amount,.hp-main strong{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+.plan-label{padding:0 34px}
+.section{padding:44px 0}.section-sm{padding:28px 0}
+#about{padding-top:0}#how-it-works{padding-top:36px}#curriculum{padding-top:28px}
+/* header: dark, continuing the opener */
+header{background:var(--ink);border-bottom:1px solid rgba(201,164,92,.22);padding:18px 0}
+.logo{color:var(--cream);font-weight:600;letter-spacing:.02em}
+.nav-links a,.guide-dropdown summary{color:rgba(253,248,239,.78)}
+.nav-links a:hover,.guide-dropdown summary:hover{color:var(--gold2)}
+.btn-nav{background:transparent!important;border:1px solid var(--gold)!important;color:var(--gold2)!important}
+.btn-nav:hover{background:var(--gold)!important;color:var(--ink)!important}
+.nav-toggle span{background:var(--cream)}
+@media(max-width:1160px){.nav-links{background:var(--ink)!important}.guide-menu a{color:var(--text)!important}}
+/* hero */
+.lux-hero{background:radial-gradient(ellipse at 78% 30%,rgba(201,164,92,.16),transparent 55%),linear-gradient(180deg,var(--ink) 0%,var(--ink2) 100%);color:var(--cream);padding:76px 0 80px}
+.lux-hero .hero-inner{grid-template-columns:1.1fr .9fr;gap:72px}
+.lux-hero .hero-text p.lux-eyebrow{font-size:.78rem;max-width:none;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)!important;font-weight:600;margin-bottom:26px;display:flex;align-items:center;gap:14px}
+.lux-hero .lux-eyebrow:before{content:'';width:36px;height:1px;background:var(--gold)}
+.lux-hero h1{color:var(--cream);font-size:clamp(2rem,3.9vw,3.4rem);line-height:1.08;font-weight:500;margin-bottom:24px}
+.lux-hero h1 em{color:var(--gold2);font-style:italic;font-weight:500}
+.lux-hero .hero-subhead{color:rgba(253,248,239,.78);font-weight:400;font-size:1.1rem;max-width:560px}
+.lux-hero .hero-price{background:transparent;border:0;border-top:1px solid rgba(201,164,92,.35);border-bottom:1px solid rgba(201,164,92,.35);border-radius:0;padding:16px 0;margin:28px 0 6px;max-width:520px}
+.lux-hero .hero-price .hp-main{color:var(--cream);font-size:1.08rem}
+.lux-hero .hero-price .hp-main strong{font-family:'Playfair Display',Georgia,serif;font-size:1.7rem;font-weight:600;color:var(--gold2);margin-right:6px}
+.lux-hero .hero-price .hp-sub{color:rgba(253,248,239,.62)}
+.lux-btn-gold{background:var(--gold);color:var(--ink)!important;border-color:var(--gold)}
+.lux-btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.lux-btn-ghost{background:transparent;color:var(--cream)!important;border-color:rgba(253,248,239,.4)}
+.lux-btn-ghost:hover{border-color:var(--cream);transform:translateY(-2px)}
+.lux-press{display:inline-block;margin-top:26px;color:rgba(253,248,239,.66);font-size:.92rem;border-bottom:1px solid rgba(201,164,92,.45);padding-bottom:2px}
+.lux-press em{font-family:'Playfair Display',Georgia,serif;color:var(--cream)}
+.lux-portrait{position:relative;justify-self:center;width:min(100%,280px)}
+.lux-arch{border-radius:200px 200px 16px 16px;overflow:hidden;border:1px solid rgba(201,164,92,.55);padding:10px;background:rgba(253,248,239,.03)}
+.lux-arch img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 28%;border-radius:190px 190px 10px 10px}
+.lux-seal{position:absolute;left:-30px;bottom:56px;width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#f5e6d3;border:3px solid var(--gold);padding:0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.lux-caption{text-align:center;margin-top:16px;color:rgba(253,248,239,.62);font-size:.86rem;letter-spacing:.04em}
+.lux-caption span{display:block;font-family:'Playfair Display',Georgia,serif;color:var(--cream);font-size:1.15rem;letter-spacing:0}
+/* quote */
+.quote-banner{background:var(--bg);color:var(--ink);padding:48px 20px 0}
+.quote-banner:before,.quote-banner:after{display:none}
+.quote-banner blockquote{color:var(--ink);opacity:1;font-size:clamp(1.3rem,2.6vw,1.8rem);font-weight:400;max-width:760px;line-height:1.45}
+.quote-banner p{margin-top:14px;color:var(--muted);font-size:.92rem;letter-spacing:.04em}
+.quote-banner p:before{content:'';display:block;width:40px;height:1px;background:var(--gold);margin:0 auto 14px}
+/* section headings */
+.section-title{font-size:clamp(1.8rem,3.4vw,2.5rem);color:var(--ink);font-weight:500;margin-bottom:12px}
+.section-title-wrap{margin-bottom:28px}
+.section-title-wrap:before{content:'';display:block;width:40px;height:1px;background:var(--gold);margin:0 auto 16px}
+.section-subtitle{color:var(--muted);font-size:1.05rem}
+#how-it-works{background:transparent!important}
+/* one card style */
+.card{border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border)}
+.accent-card-bleu,.accent-card-blanc,.accent-card-rouge{border-top:1px solid var(--border)!important}
+.why-card .why-eyebrow,.lib-label,.press-source,.nicola-tip-text strong,.plan-label{color:#9a7a3c!important;letter-spacing:.18em}
+.why-card h3,.info-box h3,.lib-card h3,.press-card h3,.about-card h3{color:var(--ink);font-weight:600}
+.why-card p,.info-box p,.lib-card p,.press-card p,.about-card p{color:var(--muted)}
+.list-card li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);top:.7em;left:8px}
+.nicola-tip{background:#fff;border:1px solid var(--border);border-radius:var(--radius)}
+.about-card .byline-quote,.press-quote{background:transparent;border-left:2px solid var(--gold);border-radius:0}
+/* programme timeline */
+.lux-phases{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:0;max-width:1100px;margin:0 auto;border-top:1px solid rgba(201,164,92,.5)}
+.lux-phases li{position:relative;padding:30px 18px 0;text-align:left}
+.lux-phases li:before{content:'';position:absolute;top:-6px;left:18px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.lux-phases .lp-n{display:block;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:#9a7a3c;font-weight:600;margin-bottom:6px}
+.lux-phases strong{display:block;font-family:'Playfair Display',Georgia,serif;color:var(--ink);font-size:1.2rem;font-weight:600;line-height:1.25;margin-bottom:8px}
+.lux-phases .lp-w{color:var(--muted);font-size:.9rem}
+.lux-note{text-align:center;color:var(--muted);margin-top:28px;font-size:.95rem}
+.lux-note a{color:var(--ink);font-weight:600;border-bottom:1px solid var(--gold)}
+@media(max-width:900px){.lux-phases{grid-template-columns:1fr;border-top:0;border-left:1px solid rgba(201,164,92,.5);max-width:520px}.lux-phases li{padding:0 0 26px 30px}.lux-phases li:before{top:6px;left:-6px}}
+/* books: 3 on top, 2 centred underneath */
+.lib-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;max-width:880px;margin:0 auto}
+.lib-grid>.lib-card{flex:0 0 calc((100% - 48px)/3);min-width:0}
+@media(max-width:700px){.lib-grid{gap:12px}.lib-grid>.lib-card{flex:0 0 calc((100% - 12px)/2)}}
+.lib-bundle{max-width:880px;margin-left:auto;margin-right:auto}
+.lib-card{border-radius:var(--radius);box-shadow:none}
+.lib-card:hover{box-shadow:var(--shadow)}
+.lib-more{color:var(--ink);border-bottom:1px solid var(--gold);align-self:flex-start}
+.lib-bundle{background:var(--ink);border-radius:var(--radius)}
+/* results */
+.results-box{font-weight:500;font-size:1.25rem;color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
+.lux-big{display:block;font-family:'Playfair Display',Georgia,serif;font-size:3.4rem;font-weight:500;color:#9a7a3c;line-height:1.1;margin-bottom:6px}
+.testimonial-card p{font-family:'Playfair Display',Georgia,serif;font-size:1.08rem;color:var(--ink)}
+.press-card{border-top:1px solid var(--border)!important}
+/* pricing */
+.plan-best{border:1px solid var(--gold)!important}
+.plan-badge{background:var(--gold);color:var(--ink)}
+.plan-price{font-weight:600;color:var(--ink)}
+.plan-features li .tick{color:#9a7a3c}
+.plan-cta-primary{background:var(--ink)}
+.grind-compare{background:var(--ink);border-radius:var(--radius)}
+/* dark closing section */
+.lux-dark{background:linear-gradient(180deg,var(--ink2),var(--ink));color:var(--cream)}
+.lux-dark h2{color:var(--cream)!important;font-weight:500}
+.lux-dark p{color:rgba(253,248,239,.72)!important}
+.btn-primary{background:var(--ink)}
+.btn-secondary{color:var(--ink);border-color:rgba(11,18,36,.35)}
+footer{color:var(--muted)}
+@media(max-width:960px){.lux-hero{padding:44px 0 56px}.lux-hero .hero-inner{grid-template-columns:1fr;gap:48px}.lux-hero .hero-text{text-align:left}.lux-portrait{width:min(56%,220px)}.lux-seal{left:-16px;bottom:50px;width:70px;height:70px}}
+@media(max-width:640px){body{font-size:16px}.section{padding:32px 0}.section-sm{padding:20px 0}.lux-hero .btn-wrap{flex-direction:column}.lux-hero h1{font-size:1.95rem}}
+</style>
 </head>
 <body>
 <div class="tricolore-stripe"><div class="bleu"></div><div class="blanc"></div><div class="rouge"></div></div>
 
-<div class="urgency-bar" id="urgencyBar">
-  Enrolment open: <span>instant access</span> to all 36 lessons<em class="ub-more"> &nbsp;·&nbsp; by Nicola Rowan, SEC oral examiner &amp; corrector</em>
-</div>
+
 <header>
   <div class="container nav">
     <div class="logo">
@@ -635,54 +737,43 @@ d.classList.add("opener-pending");setTimeout(function(){d.classList.remove("open
 <main>
 
   <!-- HERO -->
-  <section class="hero">
-    <div class="hero-bg-pattern"></div>
+  <section class="hero lux-hero">
     <div class="container">
       <div class="hero-inner">
         <div class="hero-text">
-          <div class="hero-badge" id="heroBadge">Enrolment Open — Instant Access to All 36 Lessons</div>
-          <h1>The Complete 36-Week Higher Level Leaving Cert French Course</h1>
-          <p class="hero-subhead">Not another library of short revision clips. 36 focused 30–45 minute lessons that take students through the whole Higher Level course in the right order, created by Madame Nicola, a qualified French teacher with nearly 20 years' Higher Level experience and an SEC oral examiner.</p>
+          <p class="lux-eyebrow" id="heroBadge">Enrolment open · Instant access</p>
+          <h1>The complete Higher Level Leaving Cert French course, <em>taught by an examiner.</em></h1>
+          <p class="hero-subhead">36 focused lessons of 30 to 45 minutes that take you through the whole Higher Level course in the right order, created by Madame Nicola: a French teacher with nearly 20 years' Higher Level experience and an SEC oral examiner.</p>
           <div class="hero-price" id="heroPrice">
-            <p class="hp-main"><strong>€188 for the complete course</strong> — one payment.</p>
-            <p class="hp-sub">That's about the cost of four or five grinds — for a whole year of Higher Level French.</p>
+            <p class="hp-main"><strong>€188</strong> for the complete course, one payment</p>
+            <p class="hp-sub">About the cost of four or five grinds, for a whole year of Higher Level French.</p>
           </div>
           <div class="btn-wrap" style="justify-content:flex-start;">
-            <a href="#pricing" class="btn btn-primary">See Pricing &amp; Enrol</a>
-            <a href="free-masterclass.html" class="btn btn-secondary">Not sure yet? Try a free lesson</a>
+            <a href="#pricing" class="btn lux-btn-gold">See pricing &amp; enrol</a>
+            <a href="free-masterclass.html" class="btn lux-btn-ghost">Try a free lesson</a>
           </div>
-          <a href="#press" class="press-badge">As featured in <strong>The Carlow Nationalist</strong> →</a>
+          <a href="#press" class="lux-press">As featured in <em>The Carlow Nationalist</em> →</a>
         </div>
-        <div class="nicola-portrait">
-          <img src="madame-nicola.png" alt="Madame Nicola — FrenchExam.ie" style="width:320px;max-width:100%;border-radius:24px;background:#f5e6d3;padding:10px;">
-          <div class="nicola-speech">
-            <div class="bonjour">"Bonjour! Je suis Madame Nicola."</div>
-            <div class="sub">Helping you ace Higher Level French — one week at a time.</div>
-          </div>
+        <div class="lux-portrait">
+          <div class="lux-arch"><img src="nicola-about.webp" alt="Nicola Rowan, founder of FrenchExam.ie, in front of the Eiffel Tower" width="360" height="480"></div>
+          <img class="lux-seal" src="madame-nicola.png" alt="Madame Nicola, the FrenchExam.ie mascot">
+          <p class="lux-caption"><span>Nicola Rowan</span>French teacher · SEC oral examiner</p>
         </div>
       </div>
     </div>
   </section>
 
   <div class="quote-banner">
-    <blockquote>"Apprendre une langue, c'est avoir une fenêtre de plus d'où regarder le monde."</blockquote>
-    — Learning a language is having one more window from which to see the world
+    <blockquote>« Apprendre une langue, c'est avoir une fenêtre de plus d'où regarder le monde. »</blockquote>
+    <p>Learning a language is having one more window from which to see the world</p>
   </div>
-
-
-  <div class="skyline-divider">
-    <svg viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0 60 L0 40 L40 40 L40 30 L50 30 L50 20 L60 20 L60 10 L65 5 L70 10 L70 20 L80 20 L80 30 L90 30 L90 40 L130 40 L130 35 L150 35 L150 40 L200 40 L200 45 L230 45 L230 30 L240 30 L240 25 L245 20 L250 25 L250 30 L260 30 L260 45 L300 45 L300 40 L350 40 L350 50 L370 50 L370 38 L380 38 L385 30 L390 38 L400 38 L400 50 L450 50 L450 40 M560 60 L560 45 L580 45 L580 15 L585 8 L590 3 L595 8 L600 15 L600 45 L620 45 L620 60 L640 60 L640 48 L660 48 L660 38 L665 30 L670 38 L680 38 L680 48 L700 48 L700 60 L720 60 L720 50 L750 50 L750 40 L770 40 L775 30 L780 40 L800 40 L800 50 L830 50 L830 60 L850 60 L850 45 L870 45 L870 35 L880 35 L880 45 L900 45 L900 55 L940 55 L940 40 L960 40 L960 55 L1000 55 L1000 45 L1020 45 L1025 38 L1030 45 L1050 45 L1050 60 L1100 60 L1100 42 L1120 42 L1120 35 L1130 35 L1135 28 L1140 35 L1150 35 L1150 42 L1170 42 L1170 60 L1200 60 Z" fill="#1f3a5f"/>
-    </svg>
-  </div>
-
 
   <!-- HOW IT WORKS (one section: why it's different + what's included) -->
   <section id="how-it-works" class="section" style="background:var(--soft-2);">
     <span id="why-us"></span><span id="what-you-get"></span>
     <div class="container">
       <div class="section-title-wrap">
-        <h2 class="section-title">Pourquoi FrenchExam.ie ?<span class="title-underline"></span></h2>
+        <h2 class="section-title">Pourquoi FrenchExam.ie ?</h2>
         <p class="section-subtitle">A specialist Higher Level French course, not a general revision library. One structured lesson at a time, from first lesson to exam day.</p>
       </div>
       <div class="grid-3">
@@ -730,7 +821,7 @@ d.classList.add("opener-pending");setTimeout(function(){d.classList.remove("open
   <!-- ABOUT -->
   <section id="about" class="section">
     <div class="container">
-      <div class="about-card card" style="border-left:4px solid var(--rouge);max-width:900px;margin:0 auto;">
+      <div class="about-card card" style="max-width:900px;margin:0 auto;">
           <div class="about-row" style="display:flex;gap:22px;align-items:flex-start;">
             <img src="nicola-about.webp" alt="Nicola Rowan in front of the Eiffel Tower" width="180" height="240" loading="lazy" style="width:180px;height:240px;object-fit:cover;object-position:50% 30%;border-radius:16px;flex-shrink:0;box-shadow:0 6px 18px rgba(31,58,95,0.18);">
             <div>
@@ -748,16 +839,17 @@ d.classList.add("opener-pending");setTimeout(function(){d.classList.remove("open
   <section id="curriculum" class="section">
     <div class="container">
       <div class="section-title-wrap">
-        <h2 class="section-title">Le Programme — 36 Weeks<span class="title-underline"></span></h2>
-        <p class="section-subtitle">A carefully structured programme that builds steadily from September through to the Leaving Cert in June. Click to view in full.</p>
+        <h2 class="section-title">Le Programme — 36 Weeks</h2>
+        <p class="section-subtitle">A carefully structured programme that builds steadily from September through to the Leaving Cert in June.</p>
       </div>
-     <a href="curriculum.png" target="_blank" rel="noopener"
-  style="display:block;max-width:480px;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 16px 48px rgba(17,24,39,0.12);transition:transform 0.25s ease,box-shadow 0.25s ease;"
-        onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 24px 64px rgba(17,24,39,0.18)'"
-        onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 16px 48px rgba(17,24,39,0.12)'">
-        <img src="curriculum.png" alt="36-Week Higher Level French Success Programme" style="width:100%;display:block;">
-      </a>
-      <p style="text-align:center;color:var(--muted);font-size:0.9rem;margin-top:14px;">Click to open full size</p>
+      <ol class="lux-phases">
+        <li><span class="lp-n">Phase 1</span><strong>Les bases</strong><span class="lp-w">Weeks 1–8 · Sept–Oct</span></li>
+        <li><span class="lp-n">Phase 2</span><strong>Production écrite &amp; grammaire</strong><span class="lp-w">Weeks 9–16 · Nov–Dec</span></li>
+        <li><span class="lp-n">Phase 3</span><strong>Oral intensif</strong><span class="lp-w">Weeks 17–25 · Jan–Feb</span></li>
+        <li><span class="lp-n">Phase 4</span><strong>Préparation finale de l'oral</strong><span class="lp-w">Weeks 26–28 · March</span></li>
+        <li><span class="lp-n">Phase 5</span><strong>Préparation intensive à l'écrit</strong><span class="lp-w">Weeks 29–36 · April–May</span></li>
+      </ol>
+      <p class="lux-note">Aural practice runs through almost every lesson. <a href="curriculum.png" target="_blank" rel="noopener">See the full programme, lesson by lesson →</a></p>
     </div>
   </section>
 
@@ -765,7 +857,7 @@ d.classList.add("opener-pending");setTimeout(function(){d.classList.remove("open
   <section id="books" class="section">
     <div class="container">
       <div class="section-title-wrap">
-        <h2 class="section-title">La bibliothèque<span class="title-underline"></span></h2>
+        <h2 class="section-title">La bibliothèque</h2>
         <p class="section-subtitle">Not ready for the full course? Our books, written by an SEC examiner, as instant PDFs or printed copies.</p>
       </div>
       <div class="lib-grid">
@@ -836,12 +928,12 @@ d.classList.add("opener-pending");setTimeout(function(){d.classList.remove("open
   <section class="section">
     <div class="container">
       <div class="section-title-wrap">
-        <h2 class="section-title">Résultats réels<span class="title-underline"></span></h2>
+        <h2 class="section-title">Résultats réels</h2>
         <p class="section-subtitle">Feedback from recent mock oral sessions</p>
       </div>
       <div class="grid-2">
-        <div class="results-box card" style="border-top:4px solid var(--bleu);">⭐ 100% felt more confident going into their oral exam*</div>
-        <div class="results-box card" style="border-top:4px solid var(--rouge);">⭐ 100% of students said the session was helpful*</div>
+        <div class="results-box card"><span class="lux-big">100%</span>felt more confident going into their oral exam*</div>
+        <div class="results-box card"><span class="lux-big">100%</span>said the session was helpful*</div>
       </div>
       <div class="grid-3" style="margin-top:30px;">
         <div class="testimonial-card card">
@@ -862,7 +954,7 @@ d.classList.add("opener-pending");setTimeout(function(){d.classList.remove("open
   <section id="press" class="section-sm">
     <div class="container">
       <div class="section-title-wrap">
-        <h2 class="section-title">Dans la presse<span class="title-underline"></span></h2>
+        <h2 class="section-title">Dans la presse</h2>
       </div>
       <div class="card press-card">
         <div class="press-source">The Carlow Nationalist · 17 October 2026</div>
@@ -880,7 +972,7 @@ d.classList.add("opener-pending");setTimeout(function(){d.classList.remove("open
   <section id="faq" class="section">
     <div class="container">
       <div class="section-title-wrap">
-        <h2 class="section-title">Questions fréquentes<span class="title-underline"></span></h2>
+        <h2 class="section-title">Questions fréquentes</h2>
         <p class="section-subtitle">Everything you need to know before joining. Can't find an answer? Get in touch.</p>
       </div>
       <div class="faq-grid">
@@ -915,7 +1007,7 @@ d.classList.add("opener-pending");setTimeout(function(){d.classList.remove("open
       <!-- ENROLMENT: Higher Level Intensive Revision Programme (instant access) -->
         <div id="intensiveEnrolment">
           <div class="section-title-wrap">
-            <h2 class="section-title">Rejoignez-nous<span class="title-underline"></span></h2>
+            <h2 class="section-title">Rejoignez-nous</h2>
             <p class="section-subtitle">The guided weekly programme has closed for 2026/27, but you can still join today, with instant access to all 36 lessons.</p>
           </div>
           <div style="max-width:480px;margin:0 auto 32px;">
@@ -962,12 +1054,12 @@ d.classList.add("opener-pending");setTimeout(function(){d.classList.remove("open
 
 
   <!-- CTA -->
-  <section class="section cta">
+  <section class="section cta lux-dark">
     <div class="container">
       <h2>Donnez-vous l'avantage en français</h2>
       <p>Start strong, stay organised, and build steadily towards the result you want.</p>
       <div class="btn-wrap">
-        <a href="#pricing" class="btn btn-primary">Enrol Today</a>
+        <a href="#pricing" class="btn lux-btn-gold">Enrol today</a>
       </div>
     </div>
   </section>

@@ -3,7 +3,7 @@
    Never plays for: search-engine visitors, reduced-motion users, Save-Data or
    2G connections, bots, or anyone landing on a section link (e.g. /#pricing).
    The homepage is fully loaded underneath; tap, Esc or Skip ends it at once.
-   Include on index.html (and home-preview.html) only: <script src="/fe-opener.js" defer></script> */
+   Include on index.html only: <script src="/fe-opener.js" defer></script> */
 (function () {
   "use strict";
   function reveal() { document.documentElement.classList.remove("opener-pending"); }
@@ -16,7 +16,7 @@
 
   try {
     var p = location.pathname;
-    if (p !== "/" && p !== "/index.html" && p !== "/home-preview.html") { reveal(); return; }
+    if (p !== "/" && p !== "/index.html") { reveal(); return; }
     if (location.hash) { reveal(); return; }
     if (/[?&]noopener/.test(location.search)) { reveal(); return; }
     if (ls.get(KEY)) { reveal(); return; }
