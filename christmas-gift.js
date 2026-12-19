@@ -15,14 +15,14 @@
     : '<strong>Last-minute Christmas gift?</strong> Give a FrenchExam.ie gift voucher for the course or a mock oral, emailed instantly. <a href="/leaving-cert-french-gift-voucher.html">Gift vouchers &rarr;</a> <span class="xg-sep">·</span> <a href="/shop.html#christmas">PDF notes &rarr;</a>';
 
   var css = '' +
-    '.xg-bar{background:linear-gradient(90deg,#14532d,#1f3a5f);color:#fff;text-align:center;padding:11px 16px;font:600 .92rem/1.45 "DM Sans",Arial,sans-serif}' +
+    '.xg-bar{background:linear-gradient(90deg,#5c1424 0%,#3a1230 45%,#13213f 100%);color:#fff;text-align:center;padding:11px 16px;font:600 .92rem/1.45 "DM Sans",Arial,sans-serif}' +
     '.xg-bar strong{color:#fff}' +
-    '.xg-bar a{color:#f3dfb5;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-left:4px;white-space:nowrap}' +
+    '.xg-bar a{color:#e2c88f;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-left:4px;white-space:nowrap}' +
     '.xg-pill{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 10px;margin:0 4px;white-space:nowrap}' +
     '@media (min-width:641px){.xg-br{display:none}.xg-bar .xg-pill{margin-left:10px}}' +
     '@media (max-width:640px){.xg-bar{font-size:.8rem;padding:9px 12px}}' +
     '.xg-shop{max-width:1100px;margin:28px auto 8px;padding:0 20px;scroll-margin-top:96px}' +
-    '.xg-card{background:linear-gradient(135deg,#14532d 0%,#1f3a5f 100%);color:#fff;border-radius:22px;padding:30px 30px 26px;box-shadow:0 14px 34px rgba(17,24,39,.14);font-family:"DM Sans",Arial,sans-serif}' +
+    '.xg-card{background:linear-gradient(135deg,#5c1424 0%,#13213f 100%);color:#fff;border-radius:22px;padding:30px 30px 26px;box-shadow:0 14px 34px rgba(17,24,39,.14);font-family:"DM Sans",Arial,sans-serif}' +
     '.xg-eyebrow{display:inline-block;background:rgba(255,255,255,.14);color:#f3dfb5;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin:0 0 12px}' +
     '.xg-card h2{font-family:"Playfair Display",Georgia,serif;color:#fff;font-size:1.9rem;line-height:1.2;margin:0 0 10px}' +
     '.xg-card p{color:rgba(255,255,255,.88);font-size:1rem;line-height:1.65;margin:0 0 18px;max-width:760px}' +
