@@ -667,7 +667,11 @@ header{background:var(--ink);border-bottom:1px solid rgba(201,164,92,.22);paddin
 .lux-note{text-align:center;color:var(--muted);margin-top:28px;font-size:.95rem}
 .lux-note a{color:var(--ink);font-weight:600;border-bottom:1px solid var(--gold)}
 @media(max-width:900px){.lux-phases{grid-template-columns:1fr;border-top:0;border-left:1px solid rgba(201,164,92,.5);max-width:520px}.lux-phases li{padding:0 0 26px 30px}.lux-phases li:before{top:6px;left:-6px}}
-/* books */
+/* books: 3 on top, 2 centred underneath */
+.lib-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;max-width:880px;margin:0 auto}
+.lib-grid>.lib-card{flex:0 0 calc((100% - 48px)/3);min-width:0}
+@media(max-width:700px){.lib-grid{gap:12px}.lib-grid>.lib-card{flex:0 0 calc((100% - 12px)/2)}}
+.lib-bundle{max-width:880px;margin-left:auto;margin-right:auto}
 .lib-card{border-radius:var(--radius);box-shadow:none}
 .lib-card:hover{box-shadow:var(--shadow)}
 .lib-more{color:var(--ink);border-bottom:1px solid var(--gold);align-self:flex-start}
