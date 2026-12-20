@@ -16,7 +16,7 @@
   var TITLE = 'Free French Mock Revision Pack';
   var TEXT = 'A two-week revision plan, grammar, written and oral checklists, the mistakes examiners see every year, and exam technique tips. Six pages, free from Madame Nicola, an SEC examiner.';
   var BUTTON = 'Send me the pack';
-  var OK = 'Check your inbox: your Mock Revision Pack is on its way.';
+  var OK = '<a href="/downloads/leaving-cert-french-mock-revision-pack.pdf" target="_blank" rel="noopener" style="display:inline-block;margin:8px 0 6px;background:#c5a46d;color:#1f3a5f;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 22px">Download your pack (PDF) &rarr;</a><br>Check your inbox too and confirm your email for more tips.';
 
   function swap(root, sel) {
     if (!root) return;
@@ -34,7 +34,7 @@
       var err = form.querySelector('[role="alert"]');
       if (err && window.MutationObserver) new MutationObserver(function () { if (btn && !btn.disabled) btn.textContent = BUTTON; }).observe(err, { attributes: true, childList: true });
     }
-    if (ok) { var p = ok.querySelector('p'); if (p) p.textContent = OK; }
+    if (ok) { var p = ok.querySelector('p'); if (p) p.innerHTML = OK; }
   }
 
   function run() {
