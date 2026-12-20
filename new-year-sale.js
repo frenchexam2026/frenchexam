@@ -1,13 +1,13 @@
 /* FrenchExam.ie New Year Sale, 2026–27.
-   Runs from Sat 26 December 2026 to the end of Sun 4 January 2027 (Irish time).
+   Runs from Sat 26 December 2026 to the end of Tue 6 January 2027 (Irish time).
    NEWYEAR   = €20 off the full course
    NEWYEAR20 = 20% off the PDF books and the Teacher Toolkit (not printed books, not the Oral Pack)
-   Before 26 December and from 5 January nothing shows, so this file can be left in place.
+   Before 26 December and from 7 January nothing shows, so this file can be left in place.
    To preview it on the live site before the sale starts, add ?nysale to any page address.
    Include on a page with: <script src="/new-year-sale.js" defer></script> */
 (function () {
   var start = new Date('2026-12-26T00:00:00Z'); // midnight in Ireland (GMT in winter)
-  var end = new Date('2027-01-05T00:00:00Z');   // end of Sunday 4 January
+  var end = new Date('2027-01-07T00:00:00Z');   // end of Tuesday 6 January
   var preview = /[?&]nysale\b/.test(location.search);
   var now = new Date();
   if (!preview && (now < start || now >= end)) return;
